@@ -1,5 +1,6 @@
 const express = require('express');
 const users = require("./MOCK_DATA.json");
+const fs=require("fs")
 
 const app = express();
 const PORT = 8000;
@@ -56,10 +57,10 @@ app.route("/api/users/:id")
 // Create new user
 app.post("/api/users", (req, res) => {
   const body = req.body;
-  console.log("Body received:", body);
-
-  // For demonstration: just return the received data
-  res.json({ status: "pending", data: body });
+  users.push({...body, id: users.length+1});
+  fs.writeFile("./MOCK_DATA.json", JSON.stringify(users), (err,data)=>{
+    return res.json({status:"success", id:users.length});
+  });
 });
 
 // Start server
